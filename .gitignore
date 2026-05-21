@@ -1,0 +1,42 @@
+# Секреты
+.env
+*.env.local
+*.session
+*.session-journal
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Тесты / линтеры
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+
+# Логи и бэкапы
+logs/
+*.log
+backups/
+*.sql.gz
+*.dump
+
+# Alembic
+alembic/versions/__pycache__/

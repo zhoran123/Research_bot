@@ -1,0 +1,15 @@
+# Положить в /etc/logrotate.d/cryptobot
+# Логи через journald не ротируем здесь — это для дополнительных файловых логов.
+/home/cryptobot/logs/*.log {
+    daily
+    rotate 14
+    compress
+    delaycompress
+    missingok
+    notifempty
+    create 0640 cryptobot cryptobot
+    sharedscripts
+    postrotate
+        systemctl reload cryptobot >/dev/null 2>&1 || true
+    endscript
+}

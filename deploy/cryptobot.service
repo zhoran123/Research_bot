@@ -1,0 +1,27 @@
+[Unit]
+Description=Crypto Signals Bot (MVP)
+After=network-online.target postgresql.service redis-server.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=cryptobot
+Group=cryptobot
+WorkingDirectory=/home/cryptobot/app
+EnvironmentFile=/home/cryptobot/app/.env
+Environment="PATH=/home/cryptobot/venv/bin"
+ExecStart=/home/cryptobot/venv/bin/python -m app.main
+Restart=always
+RestartSec=10
+# Логи пишутся через structlog в stdout/stderr;
+# StandardOutput=journal — увидим их через `journalctl -u cryptobot -f`.
+StandardOutput=journal
+StandardError=journal
+
+# Безопасность (минимум — можно усилить позже)
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

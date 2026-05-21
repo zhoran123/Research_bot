@@ -1,0 +1,8 @@
+# Пример crontab для пользователя cryptobot.
+# Применить: `crontab -e` и вставить нужные строки.
+
+# Бэкап БД каждый день в 03:00 UTC
+0 3 * * * /home/cryptobot/app/scripts/backup_db.sh >> /home/cryptobot/logs/backup.log 2>&1
+
+# (Этап 2+) Очистка старых raw_events — заглушка, пока запускаем через скрипт SQL
+# 30 4 * * 0 psql -U cryptobot -d cryptosignals -c "DELETE FROM raw_events WHERE collected_at < NOW() - INTERVAL '60 days';"
